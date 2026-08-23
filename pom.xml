@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.demo.my-multi-module-project</groupId>
+	<artifactId>my-multi-module-project</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<modules>
+		<module>domain-1</module>
+		<module>domain-2</module>
+		<module>app-runner</module>
+		<module>app-shared</module>
+	</modules>
+
+	<properties>
+		<java.version>21</java.version>
+        <maven.compiler.release>21</maven.compiler.release>
+		<domain-1.version>0.0.1-SNAPSHOT</domain-1.version>
+		<domain-2.version>0.0.1-SNAPSHOT</domain-2.version>
+		<app-shared.version>0.0.1-SNAPSHOT</app-shared.version>
+		<spring-boot.version>4.1.0</spring-boot.version>
+		<lombok.version>1.18.46</lombok.version>
+	</properties>
+	<dependencies>
+
+	</dependencies>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>com.demo.my-multi-module-project</groupId>
+				<artifactId>domain-1</artifactId>
+				<version>${domain-1.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.demo.my-multi-module-project</groupId>
+				<artifactId>domain-2</artifactId>
+				<version>${domain-2.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.demo.my-multi-module-project</groupId>
+				<artifactId>app-shared</artifactId>
+				<version>${app-shared.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-dependencies</artifactId>
+				<version>${spring-boot.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>default-compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+					<execution>
+						<id>default-testCompile</id>
+						<phase>test-compile</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+</project>
